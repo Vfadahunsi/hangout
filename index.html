@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hangout Countdown @Shodex Park</title>
+  <style>
+    :root { --bg: #0f172a; --accent: #7c3aed; --light: #e6e8ff; }
+    html, body {
+      height: 100%; margin: 0; font-family: 'Poppins', system-ui, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg);
+      background-image: url('pic.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: white; overflow: hidden;
+    }
+    body::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(3px);
+    }
+    .container {
+      text-align: center; position: relative; z-index: 1;
+    }
+    h1 { font-size: 2rem; margin-bottom: 1rem; color: var(--light); text-shadow: 0 0 12px rgba(0,0,0,0.5); }
+    #countdown { font-size: 4rem; font-weight: 700; letter-spacing: 2px; text-shadow: 0 0 15px rgba(0,0,0,0.6); }
+    #message { font-size: 2rem; margin-top: 1.5rem; display: none; text-shadow: 0 0 20px rgba(255,255,255,0.7); }
+    .flash {
+      animation: flashPulse 1s infinite alternate;
+    }
+    @keyframes flashPulse {
+      0% { background-color: rgba(15,23,42,0.7); }
+      50% { background-color: rgba(124,58,237,0.7); }
+      100% { background-color: rgba(15,23,42,0.7); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Time Left to Hangout @Shodex Park:</h1>
+    <h2>Endeavor to pay now: 2025302778 KUDA</h2>
+    <div id="countdown">--:--:--</div>
+    <div id="message">🎉 IT’S HANGOUT TIME @ SHODEX PARK 🎉</div>
+    <audio id="ding" preload="auto">
+      <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=" type="audio/wav">
+    </audio>
+  </div>
+
+  <script>
+    const countdown = document.getElementById('countdown');
+    const message = document.getElementById('message');
+    const ding = document.getElementById('ding');
+
+    // Fixed start and end times
+    const startTime = new Date('2025-10-29T12:42:00');
+    const endTime = new Date('2025-12-26T00:00:00');
+
+    function updateCountdown() {
+      const now = new Date();
+      let remaining = endTime - now;
+
+      if (remaining <= 0) {
+        countdown.style.display = 'none';
+        message.style.display = 'block';
+        document.body.classList.add('flash');
+        ding.play().catch(()=>{});
+        clearInterval(timer);
+        return;
+      }
+
+      const days = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      remaining %= (1000 * 60 * 60 * 24);
+      const hours = Math.floor(remaining / (1000 * 60 * 60));
+      remaining %= (1000 * 60 * 60);
+      const minutes = Math.floor(remaining / (1000 * 60));
+      remaining %= (1000 * 60);
+      const seconds = Math.floor(remaining / 1000);
+
+      countdown.textContent = `${days}d ${hours.toString().padStart(2,'0')}h ${minutes.toString().padStart(2,'0')}m ${seconds.toString().padStart(2,'0')}s`;
+    }
+
+    updateCountdown();
+    const timer = setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
